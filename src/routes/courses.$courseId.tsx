@@ -32,7 +32,7 @@ export const Route = createFileRoute("/courses/$courseId")({
 });
 
 function CoursePage() {
-  const course = Route.useLoaderData();
+  const course = Route.useLoaderData() as Course;
   const firstUnfinished =
     course.modules.flatMap((m) => m.lessons).find((l) => !l.completed) ??
     course.modules[0].lessons[0];
