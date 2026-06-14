@@ -57,10 +57,12 @@ function Player() {
           </Link>
 
           <Reveal>
-            <div className={`mt-5 aspect-video w-full overflow-hidden rounded-2xl bg-gradient-to-br ${course.cover}`}>
-              <div className="grid h-full place-items-center">
+            <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl">
+              <img src={course.image} alt={course.title} className="absolute inset-0 h-full w-full object-cover" />
+              <div className={`absolute inset-0 bg-gradient-to-tr ${course.cover} from-background/70 via-background/20 to-transparent`} />
+              <div className="relative grid h-full place-items-center">
                 <button
-                  className="grid h-16 w-16 place-items-center rounded-full bg-background/80 shadow-lg backdrop-blur transition-transform hover:scale-105"
+                  className="grid h-16 w-16 place-items-center rounded-full bg-background/85 shadow-lg backdrop-blur transition-transform hover:scale-105"
                   aria-label="Play"
                 >
                   <PlayCircle className="h-8 w-8 text-primary" />

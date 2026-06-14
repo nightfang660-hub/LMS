@@ -1,17 +1,18 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Star, Users, Clock } from "lucide-react";
+import { Search, Star, Users, Clock, BookOpen } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { courses } from "@/data/mock";
 
 export const Route = createFileRoute("/courses/")({
   head: () => ({
     meta: [
-      { title: "Course catalog — Lumen" },
+      { title: "My Courses — EduDash" },
       { name: "description", content: "Browse, search and enroll in courses across every discipline." },
     ],
   }),
@@ -34,7 +35,7 @@ function Catalog() {
 
   return (
     <PageShell
-      title="Course catalog"
+      title="My Courses"
       description="A curated library of courses to grow your skills, your way."
     >
       <div className="flex flex-col gap-4">
@@ -69,19 +70,43 @@ function Catalog() {
           <Reveal key={c.id} delay={i * 0.04}>
             <Link to="/courses/$courseId" params={{ courseId: c.id }} className="block h-full">
               <Card className="hover-lift flex h-full flex-col overflow-hidden p-0">
-                <div className={`h-32 bg-gradient-to-br ${c.cover}`} />
+                <div className="relative h-40 overflow-hidden">
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${c.cover}`} />
+                  <Badge variant="secondary" className="absolute left-3 top-3 rounded-full bg-background/85 backdrop-blur">
+                    {c.category}
+                  </Badge>
+                  {c.enrolled && (
+                    <Badge className="absolute right-3 top-3 rounded-full bg-primary text-primary-foreground">
+                      Enrolled
+                    </Badge>
+                  )}
+                </div>
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted-foreground">
-                    <span>{c.category}</span>
-                    <span>·</span>
+                    <BookOpen className="h-3 w-3" />
                     <span>{c.level}</span>
                   </div>
                   <h3 className="mt-1.5 line-clamp-2 font-semibold leading-snug">{c.title}</h3>
                   <p className="mt-1 text-xs text-muted-foreground">{c.instructor}</p>
                   <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{c.description}</p>
+                  {c.enrolled && (
+                    <div className="mt-4 space-y-1.5">
+                      <div className="flex justify-between text-[11px] text-muted-foreground">
+                        <span>Progress</span>
+                        <span className="tabular-nums">{c.progress}%</span>
+                      </div>
+                      <Progress value={c.progress} className="h-1.5" />
+                    </div>
+                  )}
                   <div className="mt-auto flex items-center justify-between pt-5 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
-                      <Star className="h-3.5 w-3.5 fill-primary text-primary" /> {c.rating}
+                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {c.rating}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Users className="h-3.5 w-3.5" /> {c.students.toLocaleString()}
@@ -90,9 +115,6 @@ function Catalog() {
                       <Clock className="h-3.5 w-3.5" /> {c.duration}
                     </span>
                   </div>
-                  {c.enrolled && (
-                    <Badge variant="secondary" className="mt-4 w-fit rounded-full">Enrolled</Badge>
-                  )}
                 </div>
               </Card>
             </Link>

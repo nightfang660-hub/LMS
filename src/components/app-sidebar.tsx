@@ -2,12 +2,18 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard,
   BookOpen,
+  FileText,
   ClipboardList,
-  GraduationCap,
+  HelpCircle,
   Calendar,
-  MessagesSquare,
-  User,
-  Sparkles,
+  UserCheck,
+  GraduationCap,
+  MessageSquare,
+  FolderOpen,
+  Award,
+  Trophy,
+  Settings,
+  GraduationCap as LogoIcon,
 } from "lucide-react";
 
 import {
@@ -22,18 +28,26 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { user } from "@/data/mock";
 
 const learn = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard, exact: true },
-  { title: "Courses", url: "/courses", icon: BookOpen },
+  { title: "My Courses", url: "/courses", icon: BookOpen },
+  { title: "Lessons", url: "/lessons", icon: FileText },
   { title: "Assignments", url: "/assignments", icon: ClipboardList },
+  { title: "Quizzes & Exams", url: "/quizzes", icon: HelpCircle },
+  { title: "Calendar", url: "/calendar", icon: Calendar },
+  { title: "Attendance", url: "/attendance", icon: UserCheck },
   { title: "Grades", url: "/grades", icon: GraduationCap },
 ];
 
 const engage = [
-  { title: "Calendar", url: "/calendar", icon: Calendar },
-  { title: "Discussions", url: "/discussions", icon: MessagesSquare },
-  { title: "Profile", url: "/profile", icon: User },
+  { title: "Messages", url: "/messages", icon: MessageSquare },
+  { title: "Resources", url: "/resources", icon: FolderOpen },
+  { title: "Certificates", url: "/certificates", icon: Award },
+  { title: "Achievements", url: "/achievements", icon: Trophy },
+  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export function AppSidebar() {
@@ -44,12 +58,12 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <Link to="/" className="flex items-center gap-2 px-2 py-1.5">
-          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Sparkles className="h-4 w-4" />
+        <Link to="/" className="flex items-center gap-2.5 px-2 py-1.5">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground shadow-sm">
+            <LogoIcon className="h-4 w-4" />
           </div>
           <div className="flex min-w-0 flex-col leading-tight group-data-[collapsible=icon]:hidden">
-            <span className="truncate text-sm font-semibold tracking-tight">Lumen</span>
+            <span className="truncate text-sm font-semibold tracking-tight">EduDash</span>
             <span className="truncate text-[11px] text-muted-foreground">Student LMS</span>
           </div>
         </Link>
@@ -94,10 +108,20 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
-        <div className="rounded-xl border bg-muted/40 p-3 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-          <p className="font-medium text-foreground">Keep your streak alive</p>
-          <p className="mt-0.5">15 min today keeps you on track.</p>
-        </div>
+        <Link
+          to="/settings"
+          className="flex items-center gap-3 rounded-xl border bg-muted/40 p-2.5 transition-colors hover:bg-muted group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0"
+        >
+          <Avatar className="h-9 w-9 shrink-0">
+            <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
+              {user.avatar}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 leading-tight group-data-[collapsible=icon]:hidden">
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-[11px] text-muted-foreground">Student</p>
+          </div>
+        </Link>
       </SidebarFooter>
     </Sidebar>
   );
