@@ -12,10 +12,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { findCourse } from "@/data/mock";
+import { findCourse, type Course } from "@/data/mock";
 
 export const Route = createFileRoute("/courses/$courseId")({
-  loader: ({ params }) => {
+  loader: ({ params }): Course => {
     const course = findCourse(params.courseId);
     if (!course) throw notFound();
     return course;
