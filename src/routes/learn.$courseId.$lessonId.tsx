@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
-import { findCourse } from "@/data/mock";
+import { findCourse, type Course } from "@/data/mock";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/learn/$courseId/$lessonId")({
@@ -33,7 +33,11 @@ export const Route = createFileRoute("/learn/$courseId/$lessonId")({
 });
 
 function Player() {
-  const { course, flat, idx } = Route.useLoaderData();
+  const { course, flat, idx } = Route.useLoaderData() as {
+    course: Course;
+    flat: Array<Course["modules"][number]["lessons"][number] & { moduleTitle: string }>;
+    idx: number;
+  };
   const lesson = flat[idx];
   const prev = flat[idx - 1];
   const next = flat[idx + 1];
