@@ -13,10 +13,16 @@ export const Route = createFileRoute("/learn/$courseId/$lessonId")({
   loader: ({ params }) => {
     const course = findCourse(params.courseId);
     if (!course) throw notFound();
-    const flat = course.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleTitle: m.title })));
+    const flat = course.modules.flatMap((m) =>
+      m.lessons.map((l) => ({ ...l, moduleTitle: m.title })),
+    );
     const idx = flat.findIndex((l) => l.id === params.lessonId);
     if (idx === -1) throw notFound();
-    return { course, flat, idx };
+    return { course, flat, idx } as {
+      course: typeof course;
+      flat: Array<(typeof flat)[number]>;
+      idx: number;
+    };
   },
   head: ({ loaderData }) => ({
     meta: [
