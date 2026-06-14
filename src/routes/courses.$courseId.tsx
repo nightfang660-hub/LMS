@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   Accordion,
   AccordionContent,
@@ -22,10 +23,11 @@ export const Route = createFileRoute("/courses/$courseId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.title ?? "Course"} — Lumen` },
+      { title: `${loaderData?.title ?? "Course"} — EduDash` },
       { name: "description", content: loaderData?.description ?? "" },
       { property: "og:title", content: loaderData?.title ?? "" },
       { property: "og:description", content: loaderData?.description ?? "" },
+      { property: "og:image", content: loaderData?.image ?? "" },
     ],
   }),
   component: CoursePage,
@@ -52,16 +54,31 @@ function CoursePage() {
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <Reveal>
-          <Card className={`overflow-hidden border-0 bg-gradient-to-br ${course.cover} p-8`}>
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <Badge variant="secondary" className="rounded-full bg-background/70 backdrop-blur">{course.category}</Badge>
-              <Badge variant="secondary" className="rounded-full bg-background/70 backdrop-blur">{course.level}</Badge>
-              <Badge variant="secondary" className="rounded-full bg-background/70 backdrop-blur">{course.duration}</Badge>
+          <Card className="relative overflow-hidden border-0 p-0">
+            <div className="relative h-64 w-full overflow-hidden sm:h-72">
+              <img src={course.image} alt={course.title} className="h-full w-full object-cover" />
+              <div className={`absolute inset-0 bg-gradient-to-t ${course.cover} from-background/95 via-background/40 to-transparent`} />
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <Badge variant="secondary" className="rounded-full bg-background/85 backdrop-blur">{course.category}</Badge>
+                  <Badge variant="secondary" className="rounded-full bg-background/85 backdrop-blur">{course.level}</Badge>
+                  <Badge variant="secondary" className="rounded-full bg-background/85 backdrop-blur">{course.duration}</Badge>
+                </div>
+                <div className="mt-4 flex items-center gap-3">
+                  <Avatar className="h-10 w-10 ring-2 ring-background">
+                    <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
+                      {course.instructorAvatar}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Instructor</p>
+                    <p className="text-sm font-semibold">{course.instructor}</p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">Instructor</p>
-            <p className="text-base font-medium">{course.instructor}</p>
-            <div className="mt-6 flex items-center gap-6 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 fill-primary text-primary" /> {course.rating} rating</span>
+            <div className="flex flex-wrap items-center gap-6 border-t bg-background px-6 py-4 text-sm text-muted-foreground sm:px-8">
+              <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 fill-amber-400 text-amber-400" /> {course.rating} rating</span>
               <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4" /> {course.students.toLocaleString()} students</span>
               <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" /> {course.duration}</span>
             </div>
@@ -77,7 +94,7 @@ function CoursePage() {
                 <AccordionItem key={m.id} value={m.id} className="border-b">
                   <AccordionTrigger className="hover:no-underline">
                     <div className="flex items-center gap-3 text-left">
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-muted text-xs font-semibold">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                         {idx + 1}
                       </span>
                       <span className="font-medium">{m.title}</span>

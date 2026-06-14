@@ -11,7 +11,7 @@ import { courses, deadlines, user } from "@/data/mock";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dashboard — Lumen" },
+      { title: "Dashboard — EduDash" },
       { name: "description", content: "Your learning at a glance: progress, next lessons, and upcoming deadlines." },
     ],
   }),
@@ -31,10 +31,12 @@ function Dashboard() {
     >
       <div className="grid gap-5 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
-          <Card className={`relative overflow-hidden border-0 bg-gradient-to-br ${resume.cover} p-0`}>
-            <div className="relative z-10 flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
+          <Card className="relative overflow-hidden border-0 p-0">
+            <img src={resume.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <div className={`absolute inset-0 bg-gradient-to-tr ${resume.cover} from-background/95 via-background/75 to-background/30`} />
+            <div className="relative z-10 flex min-h-[230px] flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
               <div className="min-w-0 max-w-xl">
-                <Badge variant="secondary" className="mb-3 rounded-full bg-background/70 backdrop-blur">
+                <Badge variant="secondary" className="mb-3 rounded-full bg-background/80 backdrop-blur">
                   Continue learning
                 </Badge>
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{resume.title}</h2>
@@ -59,7 +61,7 @@ function Dashboard() {
           <Card className="h-full p-6">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-muted-foreground">This week</p>
-              <Flame className="h-4 w-4 text-primary" />
+              <Flame className="h-4 w-4 text-rose-500" />
             </div>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-4xl font-semibold tracking-tight">{user.streak}</span>
@@ -76,8 +78,8 @@ function Dashboard() {
               {[1, 1, 1, 1, 0.7, 0.3, 0].map((v, i) => (
                 <div key={i} className="flex h-12 items-end">
                   <div
-                    className="w-full rounded-sm bg-primary/80"
-                    style={{ height: `${Math.max(v * 100, 6)}%`, opacity: v === 0 ? 0.2 : 0.6 + v * 0.4 }}
+                    className="w-full rounded-sm bg-primary"
+                    style={{ height: `${Math.max(v * 100, 6)}%`, opacity: v === 0 ? 0.18 : 0.4 + v * 0.5 }}
                   />
                 </div>
               ))}
@@ -99,7 +101,10 @@ function Dashboard() {
               <Reveal key={c.id} delay={i * 0.05}>
                 <Link to="/courses/$courseId" params={{ courseId: c.id }}>
                   <Card className="hover-lift h-full overflow-hidden p-0">
-                    <div className={`h-24 bg-gradient-to-br ${c.cover}`} />
+                    <div className="relative h-28 overflow-hidden">
+                      <img src={c.image} alt={c.title} className="h-full w-full object-cover" loading="lazy" />
+                      <div className={`absolute inset-0 bg-gradient-to-t ${c.cover}`} />
+                    </div>
                     <div className="p-5">
                       <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
                         {c.category}
@@ -129,7 +134,7 @@ function Dashboard() {
             <ul className="mt-4 space-y-3">
               {upcoming.map((d) => (
                 <li key={d.title} className="flex items-start gap-3 rounded-lg p-2 -mx-2 transition-colors hover:bg-muted/60">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-muted text-xs font-semibold">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-xs font-semibold text-primary">
                     {new Date(d.date).toLocaleDateString(undefined, { day: "2-digit", month: "short" })}
                   </div>
                   <div className="min-w-0 flex-1">
