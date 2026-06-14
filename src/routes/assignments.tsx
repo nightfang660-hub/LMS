@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { assignments } from "@/data/mock";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/assignments")({
   head: () => ({
@@ -65,7 +66,7 @@ function AssignmentsPage() {
                         <CheckCircle2 className="mr-1 h-3 w-3 text-primary" /> {a.grade}
                       </Badge>
                     ) : key === "upcoming" ? (
-                      <Button size="sm" className="rounded-full">Start</Button>
+                      <Button size="sm" className="rounded-full" onClick={() => toast.success(`Started: ${a.title}`)}>Start</Button>
                     ) : (
                       <Badge variant="secondary" className="rounded-full">Submitted</Badge>
                     )}
