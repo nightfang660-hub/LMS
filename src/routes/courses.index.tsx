@@ -1,12 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Star, Users, Clock, BookOpen } from "lucide-react";
+import { Search, Star, Users, Clock, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { CourseImage } from "@/components/course-image";
 import { courses } from "@/data/mock";
 
 export const Route = createFileRoute("/courses/")({
@@ -24,6 +26,8 @@ const categories = ["All", "Web Development", "Computer Science", "Design", "Mat
 function Catalog() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
+  const [page, setPage] = useState(1);
+  const pageSize = 6;
 
   const filtered = useMemo(() => {
     return courses.filter((c) => {
@@ -32,6 +36,10 @@ function Catalog() {
       return matchesQ && matchesC;
     });
   }, [q, cat]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  useEffect(() => { setPage(1); }, [q, cat]);
+  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <PageShell
@@ -66,15 +74,14 @@ function Catalog() {
       </div>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((c, i) => (
+        {paginated.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.04}>
             <Link to="/courses/$courseId" params={{ courseId: c.id }} className="block h-full">
               <Card className="hover-lift flex h-full flex-col overflow-hidden p-0">
                 <div className="relative h-40 overflow-hidden">
-                  <img
+                  <CourseImage
                     src={c.image}
                     alt={c.title}
-                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                   <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${c.cover}`} />
@@ -124,6 +131,47 @@ function Catalog() {
       {filtered.length === 0 && (
         <div className="mt-16 text-center text-sm text-muted-foreground">
           No courses match your filters. Try a different search.
+        </div>
+      )}
+
+      {filtered.length > 0 && totalPages > 1 && (
+        <div className="mt-8 flex items-center justify-between gap-3">
+          <p className="text-xs text-muted-foreground">
+            Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filtered.length)} of {filtered.length}
+          </p>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page === 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="rounded-full"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Previous</span>
+            </Button>
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <Button
+                key={i}
+                variant={page === i + 1 ? "default" : "ghost"}
+                size="sm"
+                onClick={() => setPage(i + 1)}
+                className="h-8 w-8 rounded-full p-0 text-xs"
+              >
+                {i + 1}
+              </Button>
+            ))}
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page === totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="rounded-full"
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       )}
     </PageShell>
