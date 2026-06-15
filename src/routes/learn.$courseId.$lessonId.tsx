@@ -64,6 +64,7 @@ function Player() {
                 <button
                   className="grid h-16 w-16 place-items-center rounded-full bg-background/85 shadow-lg backdrop-blur transition-transform hover:scale-105"
                   aria-label="Play"
+                  onClick={() => toast.success(`Playing: ${lesson.title}`)}
                 >
                   <PlayCircle className="h-8 w-8 text-primary" />
                 </button>
