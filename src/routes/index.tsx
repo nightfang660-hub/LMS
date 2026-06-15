@@ -153,6 +153,12 @@ function Dashboard() {
           </Card>
         </Reveal>
       </div>
+
+      <div className="mt-10">
+        <Reveal>
+          <Leaderboard />
+        </Reveal>
+      </div>
     </PageShell>
   );
 }
