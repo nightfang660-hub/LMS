@@ -1,12 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Star, Users, Clock, BookOpen } from "lucide-react";
+import { Search, Star, Users, Clock, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { CourseImage } from "@/components/course-image";
 import { courses } from "@/data/mock";
 
 export const Route = createFileRoute("/courses/")({
@@ -24,6 +26,8 @@ const categories = ["All", "Web Development", "Computer Science", "Design", "Mat
 function Catalog() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
+  const [page, setPage] = useState(1);
+  const pageSize = 6;
 
   const filtered = useMemo(() => {
     return courses.filter((c) => {
@@ -32,6 +36,10 @@ function Catalog() {
       return matchesQ && matchesC;
     });
   }, [q, cat]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  useEffect(() => { setPage(1); }, [q, cat]);
+  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <PageShell
@@ -66,15 +74,14 @@ function Catalog() {
       </div>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((c, i) => (
+        {paginated.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.04}>
             <Link to="/courses/$courseId" params={{ courseId: c.id }} className="block h-full">
               <Card className="hover-lift flex h-full flex-col overflow-hidden p-0">
                 <div className="relative h-40 overflow-hidden">
-                  <img
+                  <CourseImage
                     src={c.image}
                     alt={c.title}
-                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                   <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${c.cover}`} />
