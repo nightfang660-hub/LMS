@@ -7,6 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { courses, deadlines, user } from "@/data/mock";
+import { CourseImage } from "@/components/course-image";
+import { Leaderboard } from "@/components/leaderboard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,7 +34,7 @@ function Dashboard() {
       <div className="grid gap-5 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
           <Card className="relative overflow-hidden border-0 p-0">
-            <img src={resume.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <CourseImage src={resume.image} alt={resume.title} className="absolute inset-0 h-full w-full object-cover" />
             <div className={`absolute inset-0 bg-gradient-to-tr ${resume.cover} from-background/95 via-background/75 to-background/30`} />
             <div className="relative z-10 flex min-h-[230px] flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
               <div className="min-w-0 max-w-xl">
@@ -102,7 +104,7 @@ function Dashboard() {
                 <Link to="/courses/$courseId" params={{ courseId: c.id }}>
                   <Card className="hover-lift h-full overflow-hidden p-0">
                     <div className="relative h-28 overflow-hidden">
-                      <img src={c.image} alt={c.title} className="h-full w-full object-cover" loading="lazy" />
+                      <CourseImage src={c.image} alt={c.title} className="h-full w-full object-cover" />
                       <div className={`absolute inset-0 bg-gradient-to-t ${c.cover}`} />
                     </div>
                     <div className="p-5">
