@@ -98,6 +98,14 @@ export type Achievement = {
   color: string;
 };
 
+export type LeaderboardEntry = {
+  name: string;
+  avatar: string;
+  xp: number;
+  streak: number;
+  lessons: number;
+};
+
 export const user = {
   name: "Alex Johnson",
   email: "alex.johnson@university.edu",
@@ -337,6 +345,17 @@ export const achievements: Achievement[] = [
   { id: "ach4", title: "Deep diver", description: "Spent 5 hours in a single course this week.", earned: true, icon: "zap", color: "from-violet-500/30 to-fuchsia-400/10" },
   { id: "ach5", title: "Marathoner", description: "Reach a 30-day study streak.", earned: false, icon: "medal", color: "from-blue-500/30 to-indigo-400/10" },
   { id: "ach6", title: "Top of the class", description: "Finish a course with an A grade.", earned: false, icon: "target", color: "from-cyan-500/30 to-sky-400/10" },
+];
+
+export const leaderboard: LeaderboardEntry[] = [
+  { name: "Mira Joshi", avatar: "MJ", xp: 4820, streak: 21, lessons: 64 },
+  { name: "Kwame Osei", avatar: "KO", xp: 4510, streak: 18, lessons: 58 },
+  { name: "Alex Johnson", avatar: "AJ", xp: 4180, streak: 12, lessons: 52 },
+  { name: "Sofia Marín", avatar: "SM", xp: 3960, streak: 14, lessons: 49 },
+  { name: "Hiro Tanaka", avatar: "HT", xp: 3720, streak: 9, lessons: 47 },
+  { name: "Lina Costa", avatar: "LC", xp: 3540, streak: 11, lessons: 44 },
+  { name: "Eleanor Park", avatar: "EP", xp: 3290, streak: 7, lessons: 41 },
+  { name: "Daniel Owens", avatar: "DO", xp: 3100, streak: 6, lessons: 38 },
 ];
 
 export const findCourse = (id: string) => courses.find((c) => c.id === id);
